@@ -1,0 +1,90 @@
+[
+  {
+    "id": "kb-001",
+    "title": "IAM user credential exfiltration",
+    "category": "identity",
+    "summary": "Unusual access key usage or API activity can suggest stolen IAM credentials are being used from an attacker-controlled environment.",
+    "indicators": [
+      "access key used from new geolocation",
+      "burst of iam or sts api calls",
+      "console login without mfa"
+    ],
+    "remediation": [
+      "Disable or rotate the implicated access keys immediately.",
+      "Review CloudTrail activity for privilege escalation, role assumption, and data access.",
+      "Enforce MFA and tighten IAM policies for the affected identity."
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "kb-002",
+    "title": "Public S3 bucket exposure",
+    "category": "storage",
+    "summary": "A bucket that becomes publicly accessible can expose sensitive data, backups, or application artifacts to the internet.",
+    "indicators": [
+      "PutBucketAcl",
+      "PutBucketPolicy",
+      "public read",
+      "anonymous access"
+    ],
+    "remediation": [
+      "Block public access at the bucket and account levels.",
+      "Inspect bucket policies and ACLs for unintended anonymous permissions.",
+      "Review object access logs and rotate any secrets or data found in the bucket."
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "kb-003",
+    "title": "Suspicious security group change",
+    "category": "network",
+    "summary": "Opening inbound access such as 0.0.0.0/0 on administrative ports can expose cloud workloads to opportunistic scanning and attack.",
+    "indicators": [
+      "AuthorizeSecurityGroupIngress",
+      "0.0.0.0/0",
+      "port 22",
+      "port 3389"
+    ],
+    "remediation": [
+      "Remove the overly broad ingress rule and restore the approved baseline.",
+      "Trace who made the change and whether the credentials or automation were expected.",
+      "Add policy guardrails or detection rules for future high-risk network modifications."
+    ],
+    "severity": "medium"
+  },
+  {
+    "id": "kb-004",
+    "title": "Crypto mining on compute instance",
+    "category": "compute",
+    "summary": "Unexpected outbound connections, high CPU utilization, and mining pool traffic often indicate unauthorized workload execution or compromise.",
+    "indicators": [
+      "mining pool domain",
+      "sustained cpu spike",
+      "new process execution",
+      "unexpected outbound traffic"
+    ],
+    "remediation": [
+      "Isolate the workload from the network and collect forensic artifacts.",
+      "Terminate or rebuild the compromised instance from a trusted image.",
+      "Review startup scripts, exposed services, and credentials available on the instance."
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "kb-005",
+    "title": "Kubernetes privileged container deployment",
+    "category": "container",
+    "summary": "Launching a privileged container or mounting sensitive host paths can enable cluster escape or node-level compromise.",
+    "indicators": [
+      "privileged true",
+      "hostPath mount",
+      "cluster-admin service account"
+    ],
+    "remediation": [
+      "Block the deployment and remove the privileged workload.",
+      "Audit RBAC bindings, admission policies, and affected namespaces.",
+      "Rotate exposed service account tokens and investigate node access."
+    ],
+    "severity": "high"
+  }
+]

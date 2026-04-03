@@ -1,0 +1,14 @@
+[
+  {
+    "provider": "aws_guardduty",
+    "signal_type": "alert",
+    "title": "UnauthorizedAccess:IAMUser/ConsoleLogin",
+    "raw_text": "GuardDuty detected an IAM user console login from an unusual geolocation without MFA followed by multiple sts:GetCallerIdentity and iam:ListUsers API calls."
+  },
+  {
+    "provider": "aws_cloudtrail",
+    "signal_type": "log",
+    "title": "Risky security group rule",
+    "raw_text": "CloudTrail eventName=AuthorizeSecurityGroupIngress userIdentity.arn=arn:aws:iam::123456789012:user/admin cidrIp=0.0.0.0/0 fromPort=22 toPort=22 groupId=sg-123abc"
+  }
+]
