@@ -23,5 +23,5 @@ def healthcheck() -> HealthResponse:
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze(request: AnalyzeRequest) -> AnalyzeResponse:
     documents = load_knowledge_base()
-    context_docs = rank_documents(request.raw_text, documents, request.top_k)
+    context_docs = await rank_documents(request.raw_text, documents, request.top_k)
     return await analyze_signal(request, context_docs)

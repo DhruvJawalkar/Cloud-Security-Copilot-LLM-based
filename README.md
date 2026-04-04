@@ -6,21 +6,28 @@ Cloud Security Copilot is a FastAPI starter app that accepts cloud logs or alert
 - the likely attack pattern or security issue
 - actionable remediation steps
 
-This starter is built to work in two modes:
+This starter is built to work in two analysis modes:
 
 - `heuristic-fallback`: runs locally with retrieval over a small security knowledge base
 - `openai:*`: uses an OpenAI model when `OPENAI_API_KEY` is configured and the `openai` package is installed
 
+Retrieval now supports embedding-based search:
+
+- `VECTOR_STORE=faiss`: local vector index using FAISS
+- `EMBEDDING_PROVIDER=local`: deterministic local embeddings for offline development
+- `EMBEDDING_PROVIDER=openai`: OpenAI embeddings for better semantic retrieval
+
 ## Architecture
 
-Input signal -> retrieval over security playbooks -> LLM or fallback analyzer -> explanation + remediation
+Input signal -> embedding model -> FAISS vector search -> LLM or fallback analyzer -> explanation + remediation
 
 Core stack:
 
 - FastAPI backend
 - Python service layer
 - local JSON knowledge base today
-- retrieval abstraction that can later be swapped for FAISS or Pinecone
+- FAISS vector retrieval now
+- Pinecone-ready configuration seam for remote vector storage later
 
 ## Project structure
 
@@ -55,7 +62,17 @@ requirements.txt
 pip install -r requirements.txt
 ```
 
-3. Optionally create a `.env` file from `.env.example` and add your OpenAI key.
+3. Optionally create a `.env` file from `.env.example`.
+
+To use OpenAI for both generation and embeddings:
+
+```env
+OPENAI_API_KEY=your_key_here
+EMBEDDING_PROVIDER=openai
+OPENAI_MODEL=gpt-4.1-mini
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+VECTOR_STORE=faiss
+```
 
 4. Start the API:
 
@@ -83,7 +100,7 @@ curl -X POST "http://127.0.0.1:8000/api/v1/analyze" \
 ## Suggested next steps
 
 1. Add real cloud connectors for AWS Security Hub, GuardDuty, Azure Defender, or GCP SCC.
-2. Replace the local retriever with FAISS or Pinecone embeddings.
+2. Add a Pinecone implementation behind the same retrieval interface for managed vector search.
 3. Add alert normalization so different providers map into a shared incident schema.
 4. Store analyses and analyst feedback for evaluation and fine-tuning later.
 5. Add authentication and audit logging before exposing the app to multiple users.

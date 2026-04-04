@@ -3,7 +3,8 @@ uvicorn[standard]
 pydantic-settings
 python-dotenv
 openai
+numpy
+faiss-cpu
 
 # Optional vector backends for future upgrades:
-# faiss-cpu
 # pinecone
