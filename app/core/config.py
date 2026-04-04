@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     )
     vector_store: str = Field(default="faiss", alias="VECTOR_STORE")
     vector_dimension: int = Field(default=256, alias="VECTOR_DIMENSION")
+    pinecone_api_key: str | None = Field(default=None, alias="PINECONE_API_KEY")
+    pinecone_index_name: str | None = Field(default=None, alias="PINECONE_INDEX_NAME")
+    pinecone_namespace: str = Field(default="cloud-security-copilot", alias="PINECONE_NAMESPACE")
+    pinecone_cloud: str = Field(default="aws", alias="PINECONE_CLOUD")
+    pinecone_region: str = Field(default="us-east-1", alias="PINECONE_REGION")
+    pinecone_metric: str = Field(default="cosine", alias="PINECONE_METRIC")
+    pinecone_auto_create_index: bool = Field(default=False, alias="PINECONE_AUTO_CREATE_INDEX")
     knowledge_base_path: Path = BASE_DIR / "data" / "knowledge_base.json"
     default_retrieval_limit: int = 3
 

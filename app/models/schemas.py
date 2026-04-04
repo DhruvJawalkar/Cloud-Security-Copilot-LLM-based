@@ -46,3 +46,16 @@ class HealthResponse(BaseModel):
     status: str
     app_name: str
     version: str
+
+
+class RetrievalStatusResponse(BaseModel):
+    vector_store: str
+    embedding_provider: str
+    embedding_mode: str
+    pinecone_configured: bool
+    pinecone_index_name: str | None = None
+    pinecone_namespace: str | None = None
+    knowledge_base_documents: int
+    index_ready: bool
+    embedding_dimension: int | None = None
+    error: str | None = None

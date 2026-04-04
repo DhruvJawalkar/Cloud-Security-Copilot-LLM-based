@@ -68,11 +68,15 @@ async def analyze_signal(request: AnalyzeRequest, context_docs: list[RetrievalDo
 
     client = AsyncOpenAI(api_key=settings.openai_api_key)
     prompt = build_prompt(request, context_docs)
-    response = await client.responses.parse(
-        model=settings.openai_model,
-        input=prompt,
-        text_format=AnalyzeResponse,
-    )
+    try:
+        response = await client.responses.parse(
+            model=settings.openai_model,
+            input=prompt,
+            text_format=AnalyzeResponse,
+        )
+    except Exception:
+        return fallback_analysis(request, context_docs)
+
     parsed = response.output_parsed
     if parsed is None:
         return fallback_analysis(request, context_docs)

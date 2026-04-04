@@ -14,12 +14,13 @@ This starter is built to work in two analysis modes:
 Retrieval now supports embedding-based search:
 
 - `VECTOR_STORE=faiss`: local vector index using FAISS
+- `VECTOR_STORE=pinecone`: managed vector search in Pinecone
 - `EMBEDDING_PROVIDER=local`: deterministic local embeddings for offline development
 - `EMBEDDING_PROVIDER=openai`: OpenAI embeddings for better semantic retrieval
 
 ## Architecture
 
-Input signal -> embedding model -> FAISS vector search -> LLM or fallback analyzer -> explanation + remediation
+Input signal -> embedding model -> FAISS or Pinecone vector search -> LLM or fallback analyzer -> explanation + remediation
 
 Core stack:
 
@@ -27,7 +28,7 @@ Core stack:
 - Python service layer
 - local JSON knowledge base today
 - FAISS vector retrieval now
-- Pinecone-ready configuration seam for remote vector storage later
+- Pinecone backend for managed vector search
 
 ## Project structure
 
@@ -74,6 +75,23 @@ OPENAI_EMBEDDING_MODEL=text-embedding-3-small
 VECTOR_STORE=faiss
 ```
 
+To use Pinecone as the vector backend:
+
+```env
+OPENAI_API_KEY=your_key_here
+EMBEDDING_PROVIDER=openai
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+VECTOR_STORE=pinecone
+PINECONE_API_KEY=your_pinecone_key_here
+PINECONE_INDEX_NAME=cloud-security-copilot
+PINECONE_NAMESPACE=cloud-security-copilot
+PINECONE_CLOUD=aws
+PINECONE_REGION=us-east-1
+PINECONE_AUTO_CREATE_INDEX=true
+```
+
+When `VECTOR_STORE=pinecone`, the app will upsert the current knowledge-base documents into the configured namespace on first use in the running process.
+
 4. Start the API:
 
 ```powershell
@@ -100,7 +118,15 @@ curl -X POST "http://127.0.0.1:8000/api/v1/analyze" \
 ## Suggested next steps
 
 1. Add real cloud connectors for AWS Security Hub, GuardDuty, Azure Defender, or GCP SCC.
-2. Add a Pinecone implementation behind the same retrieval interface for managed vector search.
+2. Add background sync so Pinecone indexes are refreshed automatically when the knowledge base changes.
 3. Add alert normalization so different providers map into a shared incident schema.
 4. Store analyses and analyst feedback for evaluation and fine-tuning later.
 5. Add authentication and audit logging before exposing the app to multiple users.
+
+## Application snapshots
+
+![Application UI](app_snapshots/app-snapshot.png "Application UI")
+![Request](app_snapshots/request.png "Request with security log text")
+![Response](app_snapshots/server-response.png "Server response")
+![Pinecone vector store](app_snapshots/pinecone-vector-store.png "Pinecone Vector Store")
+![Pinecone DB](app_snapshots/pinecone-db.png "Pinecone DB")

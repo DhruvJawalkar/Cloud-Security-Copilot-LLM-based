@@ -2,6 +2,8 @@ from fastapi import FastAPI
 
 from app.api.routes import router
 from app.core.config import get_settings
+from app.services.knowledge_base import load_knowledge_base
+from app.services.retrieval import sync_retrieval_backend
 
 
 settings = get_settings()
@@ -13,6 +15,12 @@ app = FastAPI(
 )
 
 app.include_router(router, prefix="/api/v1", tags=["copilot"])
+
+
+@app.on_event("startup")
+async def startup_sync() -> None:
+    documents = load_knowledge_base()
+    await sync_retrieval_backend(documents)
 
 
 @app.get("/")
