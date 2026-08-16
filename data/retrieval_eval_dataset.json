@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eval-001",
+    "query": "GuardDuty detected an IAM user login from a new country without MFA followed by sts and iam enumeration calls.",
+    "expected_document_ids": ["kb-001"],
+    "notes": "Credential theft or IAM compromise pattern."
+  },
+  {
+    "id": "eval-002",
+    "query": "CloudTrail shows PutBucketPolicy granting public read access and anonymous users can list objects in the S3 bucket.",
+    "expected_document_ids": ["kb-002"],
+    "notes": "Public S3 exposure."
+  },
+  {
+    "id": "eval-003",
+    "query": "Security group ingress was changed to allow 0.0.0.0/0 on port 22 for an EC2 workload.",
+    "expected_document_ids": ["kb-003"],
+    "notes": "Risky network exposure."
+  },
+  {
+    "id": "eval-004",
+    "query": "A compute instance is making outbound connections to a mining pool and CPU usage is pegged near 100 percent.",
+    "expected_document_ids": ["kb-004"],
+    "notes": "Likely cryptomining compromise."
+  },
+  {
+    "id": "eval-005",
+    "query": "A Kubernetes pod was deployed with privileged true and a hostPath mount to sensitive node directories.",
+    "expected_document_ids": ["kb-005"],
+    "notes": "Privileged container deployment."
+  },
+  {
+    "id": "eval-006",
+    "query": "Unauthorized console login without MFA from an unusual geolocation and immediate IAM API discovery activity.",
+    "expected_document_ids": ["kb-001"],
+    "notes": "Another identity-compromise phrasing."
+  },
+  {
+    "id": "eval-007",
+    "query": "S3 bucket ACL was updated to public-read and the bucket is now anonymously accessible from the internet.",
+    "expected_document_ids": ["kb-002"],
+    "notes": "Another public storage phrasing."
+  },
+  {
+    "id": "eval-008",
+    "query": "A cluster-admin service account launched a container with host filesystem access and elevated privileges.",
+    "expected_document_ids": ["kb-005"],
+    "notes": "Container escape risk."
+  }
+]

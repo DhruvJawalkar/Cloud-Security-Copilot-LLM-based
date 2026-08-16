@@ -115,6 +115,33 @@ curl -X POST "http://127.0.0.1:8000/api/v1/analyze" \
   }'
 ```
 
+## Retrieval evaluation
+
+The project includes a small labeled retrieval benchmark in [data/retrieval_eval_dataset.json](C:\Users\dhruv\OneDrive\Desktop\Labs\cloud-security-copilot-project\data\retrieval_eval_dataset.json) and an eval runner in [scripts/evaluate_retrieval.py](C:\Users\dhruv\OneDrive\Desktop\Labs\cloud-security-copilot-project\scripts\evaluate_retrieval.py).
+
+It reports:
+
+- `Recall@1`: how often the correct playbook is the top result
+- `Recall@3`: how often the correct playbook appears anywhere in the top 3
+- `MRR`: how high the first relevant document ranks on average
+- per-query retrieved IDs and scores for debugging misses
+
+Run it with:
+
+```powershell
+.\venv\Scripts\python.exe .\scripts\evaluate_retrieval.py
+```
+
+By default the eval runs in offline mode with `VECTOR_STORE=faiss` and `EMBEDDING_PROVIDER=local`, so it stays reproducible even if your app is currently configured for Pinecone or OpenAI in `.env`.
+
+If you want to compare other retrieval modes, you can override them explicitly:
+
+```powershell
+.\venv\Scripts\python.exe .\scripts\evaluate_retrieval.py --vector-store pinecone --embedding-provider local
+```
+
+These metrics are a good fit here because each alert/query is expected to map to one small set of security playbooks, and ranking quality matters more than open-ended semantic similarity alone.
+
 ## Suggested next steps
 
 1. Add real cloud connectors for AWS Security Hub, GuardDuty, Azure Defender, or GCP SCC.
